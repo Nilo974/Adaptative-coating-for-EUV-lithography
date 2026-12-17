@@ -33,8 +33,8 @@ def build_stack(config: MultilayerConfig, period_nm: float) -> ThinFilmStack:
         substrate_material = config.substrate,
     )
     for _ in range(config.n_bilayers):
-        stack.add_layer(config.mat_esp, d_esp)
-        stack.add_layer(config.mat_abs, d_abs)
+        stack.add_layer_nm(config.mat_esp, d_esp)
+        stack.add_layer_nm(config.mat_abs, d_abs)
     return stack
 
 def bragg_guess_nm(config: MultilayerConfig, aoi_deg: float | np.ndarray) -> float | np.ndarray:

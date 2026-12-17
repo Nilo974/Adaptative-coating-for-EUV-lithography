@@ -1,4 +1,4 @@
-# Adaptative-coating-for-EUV-lithography
+# Adaptive-coating-for-EUV-lithography
 
 **Design and optimization of radially graded Bragg multilayer coatings for EUV (13.4 nm) and Beyond-EUV (6.6 nm) lithography projection optics from Zemax ray-tracing exports.**
 

@@ -35,3 +35,22 @@ def build_stack(config: Multilayerconfig, period_nm: float) -> ThinFilmStack:
         stack.add_layer(config.mat_esp, d_esp)
         stack.add_layer(config.mat_abs, d_abs)
     return stack
+
+def bragg_guess_nm(config: Multilayerconfig, aoi_deg: float | np.ndarray) -> float | np.ndarray:
+    """Estimation analytique de la période optimale par loi de Bragg modifiée"""
+    theta = np.radians(aoi_deg)
+    return config.wavelength_nm / (2.0 * np.sqrt(config.n_bar**2 - np.sin(theta)**2))
+
+def compute_reflectance(
+        config: Multilayerconfig,
+        period_nm: float,
+        aoi_deg: float | np.ndarray,
+        polarization: str = "unpolarized",
+    ) -> float | np.ndarray:
+    """Renvoie un tableau 1D de réfléctivité R(aoi_deg) à config.wavelength_nm"""
+    stack = build_stack(config, period_nm)
+    angles = np.atleast_1d(np.asarray(aoi_deg, dtype=float))
+    #optiland renvoie une matrice de forme (N_lambda, N_aoi) -> ici (1, len(angles))
+    R = stack.reflectance_nm_deg([config.wavelength_nm], angles, polarization=polarization)
+    return np.asarray(R, dtype=float)[0]
+

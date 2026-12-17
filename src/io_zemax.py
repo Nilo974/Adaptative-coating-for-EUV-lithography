@@ -6,12 +6,16 @@ import matplotlib.pyplot as plt
 REQUIRED_COLUMNS = {"field", "px", "py", "x_mm", "y_mm", "r_mm", "aoi_deg"}
 
 
-def load_aoi_csv(csv_path: str | Path) -> pd.DataFrame:
-    """Charge un export CSV d'angles d'incidence (Zemax ZPL ou benchmark)."""
+def load_aoi_csv(csv_path: str | Path, r_min_obs: float = 0.0) -> pd.DataFrame:
+    """Charge un export CSV d'angles d'incidence et filtre optionnellement l'obscuration centrale."""
     df = pd.read_csv(csv_path)
     missing = REQUIRED_COLUMNS - set(df.columns)
     if missing:
         raise ValueError(f"Colonnes manquantes dans le CSV : {missing}")
+
+    if r_min_obs > 0:
+        df = df[df["r_mm"] >= r_min_obs].reset_index(drop=True)
+
     return df
 
 
@@ -76,7 +80,7 @@ def plot_theta_r(df: pd.DataFrame, profil: pd.DataFrame) -> None:
 
 
 if __name__ == "__main__":
-    CSV_PATH = r"G:\Mon Drive\IOGS\2A\EUV MOSAIC 2.2\Simulations Zemax\benchmark_aoi_MET_M1.csv"
+    CSV_PATH = Path(__file__).resolve().parents[1] / "data" / "aoi_surface_M1.csv"
 
     df = load_aoi_csv(CSV_PATH)
     profil = aggregate_radial(df, n_bins=20)

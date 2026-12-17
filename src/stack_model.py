@@ -46,7 +46,7 @@ def compute_reflectance(
         config: MultilayerConfig,
         period_nm: float,
         aoi_deg: float | np.ndarray,
-        polarization: str = "unpolarized",
+        polarization: str = "u",
     ) -> float | np.ndarray:
     """Renvoie un tableau 1D de réfléctivité R(aoi_deg) à config.wavelength_nm"""
     stack = build_stack(config, period_nm)
